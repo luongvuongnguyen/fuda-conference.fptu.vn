@@ -1,0 +1,3 @@
+document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelectorAll('#nav .nav-link').forEach(link=>link.addEventListener('click',()=>{const menu=document.getElementById('nav');if(menu.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(menu).hide();}));
+const sections=[...document.querySelectorAll('header[id],main section[id]')];const navLinks=[...document.querySelectorAll('#nav .nav-link')];const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}})},{rootMargin:'-20% 0px -65% 0px'});sections.forEach(section=>observer.observe(section));
